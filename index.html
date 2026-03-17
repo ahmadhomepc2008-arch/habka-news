@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حبكا للأخبار العاجلة</title>
+<style>
+body { margin:0; font-family: Arial; background: url('https://upload.wikimedia.org/wikipedia/commons/5/5c/Jordan_flag.jpg') no-repeat center center fixed; background-size: cover; color:white;}
+.overlay { background: rgba(0,0,0,0.75); min-height:100vh;}
+header { background: #b30000; padding:15px; text-align:center; font-size:24px; font-weight:bold;}
+.container { padding:20px;}
+.news { background:#111; padding:15px; margin-bottom:10px; border-radius:10px;}
+input, button { width:100%; padding:12px; margin-top:10px; border-radius:8px; border:none; font-size:16px;}
+button { background:red; color:white; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="overlay">
+<header>🚨 حبكا للأخبار العاجلة</header>
+<div class="container">
+<h2>آخر الأخبار</h2>
+<div class="news">تغطية مباشرة للأحداث في الشرق الأوسط</div>
+<hr>
+<h2>🔐 تسجيل الدخول لإرسال تنبيه</h2>
+<input type="password" id="password" placeholder="أدخل كلمة السر">
+<h2>🚨 إرسال تنبيه عاجل</h2>
+<input type="text" id="title" placeholder="عنوان التنبيه">
+<input type="text" id="message" placeholder="نص التنبيه">
+<button onclick="sendNotification()">إرسال الآن</button>
+</div>
+</div>
+<script>
+function sendNotification() {
+let password = document.getElementById("password").value;
+if(password !== "2008"){ alert("❌ كلمة السر غلط!"); return; }
+let title = document.getElementById("title").value;
+let message = document.getElementById("message").value;
+fetch("https://onesignal.com/api/v1/notifications", {
+method: "POST",
+headers: { "Content-Type": "application/json", "Authorization": "Basic YOUR_REST_API_KEY" },
+body: JSON.stringify({ app_id: "YOUR_APP_ID", included_segments:["All"], headings:{"ar":title}, contents:{"ar":message} })
+})
+.then(response => alert("✅ تم إرسال التنبيه بنجاح"))
+.catch(error => alert("❌ خطأ بالإرسال"));
+}
+</script>
+</body>
+</html>
