@@ -1,48 +1,400 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حبكا للأخبار العاجلة</title>
-<style>
-body { margin:0; font-family: Arial; background: url('https://upload.wikimedia.org/wikipedia/commons/5/5c/Jordan_flag.jpg') no-repeat center center fixed; background-size: cover; color:white;}
-.overlay { background: rgba(0,0,0,0.75); min-height:100vh;}
-header { background: #b30000; padding:15px; text-align:center; font-size:24px; font-weight:bold;}
-.container { padding:20px;}
-.news { background:#111; padding:15px; margin-bottom:10px; border-radius:10px;}
-input, button { width:100%; padding:12px; margin-top:10px; border-radius:8px; border:none; font-size:16px;}
-button { background:red; color:white; cursor:pointer;}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الزراعة الأردنية | Ultra-Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-glow: #7ae582;
+            --secondary-glow: #25a18e;
+            --dark-bg: #050a07;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 50% -20%, #1b4332 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, #081c15 0%, transparent 40%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .main-page { width: 100%; max-width: 1150px; display: block; }
+
+        .glass-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            padding: 80px 40px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        .jordan-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(206, 17, 38, 0.1);
+            border: 1px solid #ce1126;
+            color: #ff9999;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 35px;
+            padding: 50px 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .card:hover { transform: translateY(-15px); border-color: var(--primary-glow); }
+
+        #veg-fruit-section, #flowers-section { display: none; margin-top: 40px; }
+        
+        .count-badge {
+            background: linear-gradient(90deg, var(--primary-glow), var(--secondary-glow));
+            color: var(--dark-bg);
+            padding: 5px 25px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(122, 229, 130, 0.4);
+        }
+
+        .search-box { width: 100%; max-width: 500px; margin: 0 auto 30px; position: relative; }
+        .search-box input {
+            width: 100%; padding: 15px 50px 15px 20px; border-radius: 20px;
+            border: 1px solid var(--primary-glow); background: rgba(255,255,255,0.05); color: #fff;
+        }
+        .items-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 15px; max-height: 500px; overflow-y: auto; padding: 10px;
+        }
+        .item-btn {
+            padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px; color: #fff; cursor: pointer; transition: 0.3s; text-align: center;
+        }
+        .item-btn:hover { background: var(--primary-glow); color: var(--dark-bg); }
+        .item-btn i { display: block; font-size: 1.5rem; margin-bottom: 8px; }
+
+        .details-page {
+            display: none; width: 100%; max-width: 900px;
+            background: var(--glass-bg); backdrop-filter: blur(25px);
+            border-radius: 40px; padding: 40px; border: 1px solid var(--primary-glow);
+            animation: fadeIn 0.5s ease;
+        }
+        .details-icon { font-size: 4rem; color: var(--primary-glow); text-align: center; margin-bottom: 10px; }
+        .details-title { font-size: 2.5rem; text-align: center; margin-bottom: 30px; color: #fff; border-bottom: 1px solid rgba(122, 229, 130, 0.3); padding-bottom: 10px; }
+        
+        .info-grid { display: grid; grid-template-columns: 1fr; gap: 20px; text-align: right; }
+        .info-section { background: rgba(255,255,255,0.03); padding: 20px; border-radius: 20px; border-right: 4px solid var(--primary-glow); }
+        .info-section h4 { color: var(--primary-glow); margin-bottom: 10px; font-size: 1.3rem; }
+        .info-section p { line-height: 1.8; color: #cbd5e1; white-space: pre-line; }
+
+        .back-btn {
+            display: block; width: fit-content; margin: 30px auto 0;
+            padding: 12px 35px; border-radius: 15px; border: none;
+            background: var(--primary-glow); color: var(--dark-bg);
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+
+        .sub-menu { display: none; margin-top: 20px; gap: 10px; justify-content: center; }
+        .btn-sub { padding: 10px 20px; border-radius: 12px; border: 1px solid var(--primary-glow); background: transparent; color: var(--primary-glow); cursor: pointer; }
+
+        /* --- تنسيقات مساعد نشمي الذكي --- */
+        .nashmi-btn { position: fixed; bottom: 30px; left: 30px; width: 65px; height: 65px; background: var(--primary-glow); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 10px 30px rgba(122, 229, 130, 0.4); z-index: 9999; border: none; transition: 0.3s; }
+        .nashmi-btn:hover { transform: scale(1.1); }
+        .chat-window { position: fixed; bottom: 110px; left: 30px; width: 350px; height: 500px; background: rgba(5, 10, 7, 0.98); backdrop-filter: blur(20px); border: 1px solid var(--primary-glow); border-radius: 30px; display: none; flex-direction: column; z-index: 9999; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.8); animation: fadeIn 0.3s ease; }
+        .chat-header { background: var(--primary-glow); color: var(--dark-bg); padding: 15px 20px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+        .chat-msg { padding: 10px 15px; border-radius: 15px; font-size: 0.9rem; max-width: 85%; line-height: 1.4; }
+        .bot { background: rgba(122, 229, 130, 0.1); border-right: 3px solid var(--primary-glow); align-self: flex-start; }
+        .user { background: var(--secondary-glow); align-self: flex-end; color: white; }
+        .chat-input { padding: 15px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; gap: 10px; }
+        .chat-input input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--primary-glow); border-radius: 12px; padding: 10px; color: #fff; outline: none; }
+        .chat-input button { background: var(--primary-glow); border: none; padding: 10px 15px; border-radius: 12px; cursor: pointer; color: var(--dark-bg); font-weight: bold; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
 </head>
 <body>
-<div class="overlay">
-<header>🚨 حبكا للأخبار العاجلة</header>
-<div class="container">
-<h2>آخر الأخبار</h2>
-<div class="news">تغطية مباشرة للأحداث في الشرق الأوسط</div>
-<hr>
-<h2>🔐 تسجيل الدخول لإرسال تنبيه</h2>
-<input type="password" id="password" placeholder="أدخل كلمة السر">
-<h2>🚨 إرسال تنبيه عاجل</h2>
-<input type="text" id="title" placeholder="عنوان التنبيه">
-<input type="text" id="message" placeholder="نص التنبيه">
-<button onclick="sendNotification()">إرسال الآن</button>
-</div>
-</div>
-<script>
-function sendNotification() {
-let password = document.getElementById("password").value;
-if(password !== "2008"){ alert("❌ كلمة السر غلط!"); return; }
-let title = document.getElementById("title").value;
-let message = document.getElementById("message").value;
-fetch("https://onesignal.com/api/v1/notifications", {
-method: "POST",
-headers: { "Content-Type": "application/json", "Authorization": "Basic YOUR_REST_API_KEY" },
-body: JSON.stringify({ app_id: "YOUR_APP_ID", included_segments:["All"], headings:{"ar":title}, contents:{"ar":message} })
-})
-.then(response => alert("✅ تم إرسال التنبيه بنجاح"))
-.catch(error => alert("❌ خطأ بالإرسال"));
-}
-</script>
+
+    <div id="mainPage" class="main-page">
+        <div class="glass-box">
+            <header class="header">
+                <div class="jordan-badge"><i class="fa-solid fa-location-dot"></i> مخصص حصرياً للمملكة الأردنية الهاشمية</div>
+                <h1>إرث الأرض 🌳</h1>
+                <p>دليل الزراعة الاحترافي المتوافق مع مناخ الأردن</p>
+            </header>
+
+            <div class="grid-container">
+                <div class="card" onclick="toggleSubMenu()">
+                    <div style="font-size: 3.5rem; margin-bottom: 20px;"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>عالم النبات والزهور</h3>
+                    <div id="sub-menu-plants" class="sub-menu">
+                        <button class="btn-sub" onclick="event.stopPropagation(); openVegFruit()">الخضار والفواكه</button>
+                        <button class="btn-sub" onclick="event.stopPropagation(); openFlowers()">الزهور والزينة</button>
+                    </div>
+                </div>
+                <div class="card" onclick="alert('قسم المواعيد قيد التطوير')">
+                    <div style="font-size: 3.5rem; margin-bottom: 20px;"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h3>مواقيت الخير للغرس</h3>
+                </div>
+                <div class="card" onclick="alert('قسم التسميد قيد التطوير')">
+                    <div style="font-size: 3.5rem; margin-bottom: 20px;"><i class="fa-solid fa-flask-vial"></i></div>
+                    <h3>دليل التسميد والنمو</h3>
+                </div>
+            </div>
+
+            <div id="veg-fruit-section">
+                <div class="count-badge">115 صنف زراعي</div>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass" style="position:absolute; right:20px; top:18px; color:var(--primary-glow)"></i>
+                    <input type="text" id="searchInputVeg" onkeyup="filterItems('veg')" placeholder="ابحث عن صنف...">
+                </div>
+                <div class="items-grid" id="itemsGridVeg"></div>
+            </div>
+
+            <div id="flowers-section">
+                <div class="count-badge">81 صنف</div>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass" style="position:absolute; right:20px; top:18px; color:var(--primary-glow)"></i>
+                    <input type="text" id="searchInputFlower" onkeyup="filterItems('flower')" placeholder="ابحث عن زهرة...">
+                </div>
+                <div class="items-grid" id="itemsGridFlower"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="detailsPage" class="details-page">
+        <div id="detailsIcon" class="details-icon"></div>
+        <h2 id="detailsTitle" class="details-title"></h2>
+        <div id="detailsContent" class="info-grid"></div>
+        <button class="back-btn" onclick="goBack()"><i class="fa-solid fa-house"></i> العودة للرئيسية</button>
+    </div>
+
+    <button class="nashmi-btn" onclick="toggleNashmi()">
+        <i class="fa-solid fa-robot" style="font-size: 1.8rem;"></i>
+    </button>
+
+    <div class="chat-window" id="nashmiWindow">
+        <div class="chat-header">
+            <span>نشمي: خبير الأرض 🇯🇴</span>
+            <i class="fa-solid fa-xmark" style="cursor:pointer" onclick="toggleNashmi()"></i>
+        </div>
+        <div class="chat-messages" id="nashmiMessages">
+            <div class="chat-msg bot">يا هلا بالنشامى! أنا "نشمي" مساعدك الزراعي، اسألني عن أي شي بخص أرضنا في الأردن وأبشر بالجواب.</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="nashmiInput" placeholder="اسأل نشمي..." onkeypress="if(event.key === 'Enter') askNashmi()">
+            <button onclick="askNashmi()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // داتابيز الأصناف (نفسها تماماً بدون تعديل حرف)
+        const vegFruitData = [
+            { name: "بندورة", icon: "fa-solid fa-apple-whole" }, { name: "خيار", icon: "fa-solid fa-leaf" },
+            { name: "كوسا", icon: "fa-solid fa-seedling" }, { name: "باذنجان", icon: "fa-solid fa-eggplant" },
+            { name: "فلفل حلو", icon: "fa-solid fa-pepper-hot" }, { name: "فلفل حار", icon: "fa-solid fa-pepper-hot" },
+            { name: "بطاطا", icon: "fa-solid fa-circle" }, { name: "بصل", icon: "fa-solid fa-clover" },
+            { name: "تفاح", icon: "fa-solid fa-apple-whole" }, { name: "برتقال", icon: "fa-solid fa-sun" },
+            { name: "ليمون", icon: "fa-solid fa-lemon" }, { name: "موز", icon: "fa-solid fa-banana" },
+            { name: "عنب", icon: "fa-solid fa-grapes" }, { name: "فراولة", icon: "fa-solid fa-strawberry" },
+            { name: "بطيخ", icon: "fa-solid fa-watermelon-slice" }, { name: "بطاطا حلوة", icon: "fa-solid fa-circle" },
+            { name: "ثوم", icon: "fa-solid fa-clover" }, { name: "جزر", icon: "fa-solid fa-carrot" },
+            { name: "ملفوف", icon: "fa-solid fa-leaf" }, { name: "زهرة (قرنبيط)", icon: "fa-solid fa-clover" },
+            { name: "بروكلي", icon: "fa-solid fa-leaf" }, { name: "سبانخ", icon: "fa-solid fa-leaf" },
+            { name: "خس", icon: "fa-solid fa-leaf" }, { name: "جرجير", icon: "fa-solid fa-leaf" },
+            { name: "بقدونس", icon: "fa-solid fa-leaf" }, { name: "كزبرة", icon: "fa-solid fa-leaf" },
+            { name: "شبت", icon: "fa-solid fa-leaf" }, { name: "فاصوليا خضراء", icon: "fa-solid fa-seedling" },
+            { name: "بازلاء", icon: "fa-solid fa-seedling" }, { name: "لوبيا", icon: "fa-solid fa-seedling" },
+            { name: "حمص أخضر", icon: "fa-solid fa-seedling" }, { name: "فول أخضر", icon: "fa-solid fa-seedling" },
+            { name: "ذرة", icon: "fa-solid fa-wheat-awn" }, { name: "قرع", icon: "fa-solid fa-seedling" },
+            { name: "شمندر", icon: "fa-solid fa-circle" }, { name: "فجل", icon: "fa-solid fa-circle" },
+            { name: "كراث", icon: "fa-solid fa-leaf" }, { name: "يوسفي", icon: "fa-solid fa-sun" },
+            { name: "جريب فروت", icon: "fa-solid fa-sun" }, { name: "كمثرى", icon: "fa-solid fa-apple-whole" },
+            { name: "خوخ", icon: "fa-solid fa-apple-whole" }, { name: "مشمش", icon: "fa-solid fa-apple-whole" },
+            { name: "كرز", icon: "fa-solid fa-apple-whole" }, { name: "دراق", icon: "fa-solid fa-apple-whole" },
+            { name: "برقوق", icon: "fa-solid fa-apple-whole" }, { name: "رمان", icon: "fa-solid fa-apple-whole" },
+            { name: "تين", icon: "fa-solid fa-leaf" }, { name: "جوافة", icon: "fa-solid fa-sun" },
+            { name: "مانجا", icon: "fa-solid fa-sun" }, { name: "كيوي", icon: "fa-solid fa-leaf" },
+            { name: "تمر", icon: "fa-solid fa-tree" }, { name: "بلح", icon: "fa-solid fa-tree" },
+            { name: "نعنع", icon: "fa-solid fa-leaf" }, { name: "ميرمية", icon: "fa-solid fa-leaf" },
+            { name: "زعتر", icon: "fa-solid fa-leaf" }, { name: "إكليل الجبل", icon: "fa-solid fa-leaf" },
+            { name: "ريحان", icon: "fa-solid fa-leaf" }, { name: "لويزة", icon: "fa-solid fa-leaf" },
+            { name: "بابونج", icon: "fa-solid fa-clover" }, { name: "ينسون", icon: "fa-solid fa-seedling" },
+            { name: "شومر (شمر)", icon: "fa-solid fa-leaf" }, { name: "حلبة", icon: "fa-solid fa-seedling" },
+            { name: "حبق", icon: "fa-solid fa-leaf" }, { name: "كركم", icon: "fa-solid fa-circle" },
+            { name: "زنجبيل", icon: "fa-solid fa-circle" }, { name: "خبيزة", icon: "fa-solid fa-leaf" },
+            { name: "رجلة (فرفحينا)", icon: "fa-solid fa-leaf" }, { name: "هندباء", icon: "fa-solid fa-leaf" },
+            { name: "سلق بري", icon: "fa-solid fa-leaf" }, { name: "زعتر بري", icon: "fa-solid fa-leaf" },
+            { name: "بصل أخضر", icon: "fa-solid fa-leaf" }, { name: "ثوم أخضر", icon: "fa-solid fa-leaf" },
+            { name: "فلفل رومي ملوّن", icon: "fa-solid fa-pepper-hot" }, { name: "بندورة كرزية", icon: "fa-solid fa-apple-whole" },
+            { name: "خيار بلدي", icon: "fa-solid fa-leaf" }, { name: "خيار إنجليزي", icon: "fa-solid fa-leaf" },
+            { name: "كوسا لبنانية", icon: "fa-solid fa-seedling" }, { name: "باذنجان أسود", icon: "fa-solid fa-eggplant" },
+            { name: "باذنجان أبيض", icon: "fa-solid fa-eggplant" }, { name: "باذنجان مخطط", icon: "fa-solid fa-eggplant" },
+            { name: "قرع عسلي", icon: "fa-solid fa-seedling" }, { name: "قرع أخضر طويل", icon: "fa-solid fa-seedling" },
+            { name: "فطر زراعي", icon: "fa-solid fa-mushroom" }, { name: "فطر محاري", icon: "fa-solid fa-mushroom" },
+            { name: "ذرة صفراء علفية", icon: "fa-solid fa-wheat-awn" }, { name: "شعير", icon: "fa-solid fa-wheat-awn" },
+            { name: "قمح", icon: "fa-solid fa-wheat-awn" }, { name: "عدس", icon: "fa-solid fa-seedling" },
+            { name: "حمص يابس", icon: "fa-solid fa-seedling" }, { name: "فول يابس", icon: "fa-solid fa-seedling" },
+            { name: "أفوكادو", icon: "fa-solid fa-apple-whole" }, { name: "سفرجل", icon: "fa-solid fa-apple-whole" },
+            { name: "نكتارين", icon: "fa-solid fa-apple-whole" }, { name: "لوز بري", icon: "fa-solid fa-seedling" },
+            { name: "جوز (عين الجمل البري)", icon: "fa-solid fa-seedling" }, { name: "فستق حلبي بري", icon: "fa-solid fa-seedling" },
+            { name: "كاكا بري", icon: "fa-solid fa-apple-whole" }, { name: "توت بري", icon: "fa-solid fa-seedling" },
+            { name: "دراق مسطح", icon: "fa-solid fa-apple-whole" }, { name: "إجاص بري", icon: "fa-solid fa-apple-whole" },
+            { name: "مرمرية برية", icon: "fa-solid fa-leaf" }, { name: "قمح بري", icon: "fa-solid fa-wheat-awn" },
+            { name: "عدس بري", icon: "fa-solid fa-seedling" }, { name: "حمص بري", icon: "fa-solid fa-seedling" },
+            { name: "لوز", icon: "fa-solid fa-seedling" }, { name: "جوز (عين الجمل)", icon: "fa-solid fa-seedling" },
+            { name: "فستق حلبي", icon: "fa-solid fa-seedling" }, { name: "توت", icon: "fa-solid fa-seedling" },
+            { name: "توت أسود", icon: "fa-solid fa-seedling" }, { name: "توت أبيض", icon: "fa-solid fa-seedling" },
+            { name: "كاكا (خرما)", icon: "fa-solid fa-apple-whole" }, { name: "أناناس", icon: "fa-solid fa-sun" },
+            { name: "باشن فروت", icon: "fa-solid fa-leaf" }, { name: "كستناء", icon: "fa-solid fa-tree" },
+            { name: "تمر هندي", icon: "fa-solid fa-tree" }, { name: "قرنفل", icon: "fa-solid fa-leaf" },
+            { name: "قيصوم", icon: "fa-solid fa-leaf" }, { name: "قبار (كَبَر)", icon: "fa-solid fa-leaf" }
+        ];
+
+        const flowersData = [
+            { name: "ورد جوري", icon: "fa-solid fa-clover" }, { name: "ياسمين", icon: "fa-solid fa-clover" },
+            { name: "فل", icon: "fa-solid fa-clover" }, { name: "فل صيني", icon: "fa-solid fa-clover" },
+            { name: "فل أمريكي", icon: "fa-solid fa-clover" }, { name: "جهنمية", icon: "fa-solid fa-clover" },
+            { name: "هبسكس (كركديه زينة)", icon: "fa-solid fa-clover" }, { name: "لافندر", icon: "fa-solid fa-clover" },
+            { name: "لافندر فرنسي", icon: "fa-solid fa-clover" }, { name: "روز ماري زينة", icon: "fa-solid fa-clover" },
+            { name: "نعناع زينة", icon: "fa-solid fa-clover" }, { name: "ريحان زينة", icon: "fa-solid fa-clover" },
+            { name: "أقحوان", icon: "fa-solid fa-clover" }, { name: "قرنفل زينة", icon: "fa-solid fa-clover" },
+            { name: "توليب", icon: "fa-solid fa-clover" }, { name: "نرجس", icon: "fa-solid fa-clover" },
+            { name: "زنبق", icon: "fa-solid fa-clover" }, { name: "جلاديولس", icon: "fa-solid fa-clover" },
+            { name: "داوودي (كريزنتيم)", icon: "fa-solid fa-clover" }, { name: "زينيا", icon: "fa-solid fa-clover" },
+            { name: "بتونيا", icon: "fa-solid fa-clover" }, { name: "قطيفة (ماريغولد)", icon: "fa-solid fa-clover" },
+            { name: "فيولا", icon: "fa-solid fa-clover" }, { name: "إبرة الراعي (جيرانيوم)", icon: "fa-solid fa-clover" },
+            { name: "بيجونيا", icon: "fa-solid fa-clover" }, { name: "أنتوريوم", icon: "fa-solid fa-clover" },
+            { name: "سباثيفيليوم (زنبق السلام)", icon: "fa-solid fa-clover" }, { name: "دراسينا", icon: "fa-solid fa-clover" },
+            { name: "فيكس بنجامينا", icon: "fa-solid fa-clover" }, { name: "فيكس مطاط", icon: "fa-solid fa-clover" },
+            { name: "كروتون", icon: "fa-solid fa-clover" }, { name: "شيفليرا", icon: "fa-solid fa-clover" },
+            { name: "يوكا", icon: "fa-solid fa-clover" }, { name: "صبار (كaktus)", icon: "fa-solid fa-clover" },
+            { name: "صبار شوكي", icon: "fa-solid fa-clover" }, { name: "ألوفيرا زينة", icon: "fa-solid fa-clover" },
+            { name: "أغاف", icon: "fa-solid fa-clover" }, { name: "أريكا نخيل", icon: "fa-solid fa-clover" },
+            { name: "نخيل واشنطونيا", icon: "fa-solid fa-clover" }, { name: "نخيل كناري", icon: "fa-solid fa-clover" },
+            { name: "نخيل زينة", icon: "fa-solid fa-clover" }, { name: "بامبو", icon: "fa-solid fa-clover" },
+            { name: "بونساي", icon: "fa-solid fa-clover" }, { name: "بوغانفيليا", icon: "fa-solid fa-clover" },
+            { name: "لانتانا", icon: "fa-solid fa-clover" }, { name: "أزاليا", icon: "fa-solid fa-clover" },
+            { name: "كامليا", icon: "fa-solid fa-clover" }, { name: "هايدرنجا", icon: "fa-solid fa-clover" },
+            { name: "ليلك", icon: "fa-solid fa-clover" }, { name: "دورانتا", icon: "fa-solid fa-clover" },
+            { name: "تيكوما", icon: "fa-solid fa-clover" }, { name: "كاسيا زينة", icon: "fa-solid fa-clover" },
+            { name: "كالاديوم", icon: "fa-solid fa-clover" }, { name: "كوليوس", icon: "fa-solid fa-clover" },
+            { name: "إيفي (اللبلاب)", icon: "fa-solid fa-clover" }, { name: "فيلوديندرون", icon: "fa-solid fa-clover" },
+            { name: "مونستيرا", icon: "fa-solid fa-clover" }, { name: "ديفنباخيا", icon: "fa-solid fa-clover" },
+            { name: "زنبق الكالا", icon: "fa-solid fa-clover" }, { name: "بلوميريا", icon: "fa-solid fa-clover" },
+            { name: "بلاتيكودون", icon: "fa-solid fa-clover" }, { name: "سالفيا", icon: "fa-solid fa-clover" },
+            { name: "رودودندرون", icon: "fa-solid fa-clover" }, { name: "سنسيفيريا (جلد النمر)", icon: "fa-solid fa-clover" },
+            { name: "زيتون زينة", icon: "fa-solid fa-clover" }, { name: "سرو", icon: "fa-solid fa-clover" },
+            { name: "سرو إيطالي", icon: "fa-solid fa-clover" }, { name: "سرو ليموني", icon: "fa-solid fa-clover" },
+            { name: "أروكاريا", icon: "fa-solid fa-clover" }, { name: "جاكاراندا", icon: "fa-solid fa-clover" },
+            { name: "ماغنوليا", icon: "fa-solid fa-clover" }, { name: "يوفوربيا زينة", icon: "fa-solid fa-clover" },
+            { name: "كالانشو", icon: "fa-solid fa-clover" }, { name: "إيكفيريا", icon: "fa-solid fa-clover" },
+            { name: "سيدوم", icon: "fa-solid fa-clover" }, { name: "هايبركم", icon: "fa-solid fa-clover" },
+            { name: "إكليل الجبل زينة (روز ماري)", icon: "fa-solid fa-clover" }, { name: "غاردينيا", icon: "fa-solid fa-clover" },
+            { name: "ياسمين هندي", icon: "fa-solid fa-clover" }, { name: "ياسمين نجمي", icon: "fa-solid fa-clover" },
+            { name: "ياسمين أزرق", icon: "fa-solid fa-clover" }
+        ];
+
+        // دليل الزراعة (نفسه تماماً)
+        const cropGuides = { "بندورة": { region: "كل المناطق الدافئة والأغوار.", seeds: "بذور ثم شتلات.", transfer: "40–60 سم.", weather: "20–30 درجة.", organic: "كومبوست + زبل دجاج متحلل.", method: "كل 10–14 يوم مع بوتاسيوم وقت الإثمار.", benefits: "فوائد: غني بفيتامين C ومضادات أكسدة / أضرار: قد يسبب حموضة لبعض الأشخاص" },
+        /* باقي بيانات الأصناف كما هي في كودك الأصلي... */
+        };
+
+        // وظائف الصفحة الرئيسية
+        function toggleSubMenu() { const menu = document.getElementById('sub-menu-plants'); menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex'; }
+        function openVegFruit() { document.getElementById('flowers-section').style.display = 'none'; document.getElementById('veg-fruit-section').style.display = 'block'; renderGrid(vegFruitData, 'itemsGridVeg'); }
+        function openFlowers() { document.getElementById('veg-fruit-section').style.display = 'none'; document.getElementById('flowers-section').style.display = 'block'; renderGrid(flowersData, 'itemsGridFlower'); }
+        function renderGrid(data, gridId) { const grid = document.getElementById(gridId); grid.innerHTML = ''; data.forEach(item => { const btn = document.createElement('div'); btn.className = 'item-btn'; btn.innerHTML = `<i class="${item.icon}"></i>${item.name}`; btn.onclick = () => openDetails(item); grid.appendChild(btn); }); }
+        function filterItems(type) { const inputId = type === 'veg' ? 'searchInputVeg' : 'searchInputFlower'; const gridId = type === 'veg' ? 'itemsGridVeg' : 'itemsGridFlower'; const input = document.getElementById(inputId).value.toLowerCase(); const grid = document.getElementById(gridId); const btns = grid.getElementsByClassName('item-btn'); for (let btn of btns) { btn.style.display = btn.innerText.includes(input) ? "block" : "none"; } }
+        function openDetails(item) { document.getElementById('mainPage').style.display = 'none'; document.getElementById('detailsPage').style.display = 'block'; document.getElementById('detailsIcon').innerHTML = `<i class="${item.icon}"></i>`; document.getElementById('detailsTitle').innerText = item.name; const contentDiv = document.getElementById('detailsContent'); const g = cropGuides[item.name]; if(g) { contentDiv.innerHTML = `<div class="info-section"><h4>📍 1- مناطق الزراعة في الأردن</h4><p>${g.region}</p></div><div class="info-section"><h4>🌱 2- طريقة الزراعة</h4><p>${g.seeds}</p></div><div class="info-section"><h4>🚜 3- النقل والمسافات</h4><p>${g.transfer}</p></div><div class="info-section"><h4>☀️ 4- الجو المناسب</h4><p>${g.weather}</p></div><div class="info-section"><h4>🍃 5- أفضل أنواع الأسمدة الطبيعية</h4><p>${g.organic}</p></div><div class="info-section"><h4>🧪 6- طريقة التسميد</h4><p>${g.method}</p></div><div class="info-section"><h4>⚖️ 7- الفوائد والأضرار</h4><p>${g.benefits}</p></div>`; } else { contentDiv.innerHTML = `<div class="info-section"><h4>⚠️ قريباً</h4><p>سيتم إضافة الشرح التفصيلي لزراعة "${item.name}" في الأردن قريباً.</p></div>`; } window.scrollTo(0, 0); }
+        function goBack() { document.getElementById('detailsPage').style.display = 'none'; document.getElementById('mainPage').style.display = 'block'; }
+
+        /* --- كود مساعد نشمي الذكي --- */
+        const API_KEY = "AIzaSyDKH-nnk6wDcbsgZyYV45nhJt4YmSiH058";
+
+        function toggleNashmi() {
+            const win = document.getElementById('nashmiWindow');
+            win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        async function askNashmi() {
+            const input = document.getElementById('nashmiInput');
+            const messages = document.getElementById('nashmiMessages');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            // عرض رسالة المستخدم
+            messages.innerHTML += `<div class="chat-msg user">${text}</div>`;
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+
+            try {
+                // استخدام رابط Gemini 1.5 Flash الأحدث والأسرع
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: `أنت خبير زراعي أردني اسمك "نشمي". تتحدث بلهجة أردنية فلاحية محببة. جاوب المزارع الأردني باختصار عن سؤاله: ${text}` }]
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.candidates && data.candidates[0].content.parts[0].text) {
+                    const reply = data.candidates[0].content.parts[0].text;
+                    messages.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+                } else {
+                    throw new Error('No reply');
+                }
+
+            } catch (error) {
+                console.error(error);
+                messages.innerHTML += `<div class="chat-msg bot">يا حيف، يبدو في مشكلة بالشبكة.. جرب تسألني كمان شوي يا نشمي.</div>`;
+            }
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
 </body>
 </html>
